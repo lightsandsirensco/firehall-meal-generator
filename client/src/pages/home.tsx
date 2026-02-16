@@ -8,6 +8,7 @@ import { EmailModal } from "@/components/email-modal";
 import { apiRequest } from "@/lib/queryClient";
 import type { GenerateResponse } from "@shared/schema";
 import { Flame } from "lucide-react";
+import { Link } from "wouter";
 
 export default function Home() {
   const [recipe, setRecipe] = useState<GenerateResponse | null>(null);
@@ -109,6 +110,15 @@ export default function Home() {
               </p>
             </div>
           </div>
+          <nav className="ml-auto flex items-center gap-1" data-testid="nav-links">
+            <span className="text-xs uppercase tracking-wider text-foreground font-medium px-3 py-1.5" data-testid="nav-link-meals-active">
+              Meal Generator
+            </span>
+            <span className="text-muted-foreground/30 text-xs">|</span>
+            <Link href="/pizza" className="text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground transition-colors font-medium px-3 py-1.5" data-testid="nav-link-pizza">
+              Pizza Night
+            </Link>
+          </nav>
         </div>
       </header>
 
